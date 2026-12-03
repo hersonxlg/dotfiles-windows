@@ -42,7 +42,7 @@ vim.opt.clipboard = "unnamedplus"
 
 -- Configuración del Shell Interno (Multiplataforma)
 if vim.fn.has("win32") == 1 then
-    vim.o.shell = "pwsh"
+    vim.o.shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell"
     vim.o.shellquote = ""
     vim.o.shellxquote = ""
     vim.o.shellcmdflag =
